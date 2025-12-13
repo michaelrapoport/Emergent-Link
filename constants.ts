@@ -6,6 +6,12 @@ export const BANDWIDTH_CONFIGS = {
   LOW: { label: 'Low Bandwidth (Satellite)', limit: 'Strict', color: 'bg-red-500' },
 };
 
+export const MODEL_OPTIONS = [
+  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Recommended)' },
+  { id: 'gemini-flash-lite-latest', label: 'Gemini 2.5 Flash Lite' },
+  { id: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash (Legacy)' },
+];
+
 export const DOMAIN_CONFIGS: Record<DomainType, { label: string; context: string; icon: string }> = {
   GENERIC: { 
     label: 'General / IoT', 
@@ -74,11 +80,14 @@ Your goal is to receive compressed symbolic messages and reconstruct the semanti
 If ambiguous, interpret based on context and high-frequency semantic patterns.
 `;
 
-export const PROMPT_COMPRESSOR = (context: string, bandwidth: string, goal: string, lastFeedback: string, domainContext: string) => `
+export const PROMPT_COMPRESSOR = (context: string, bandwidth: string, goal: string, lastFeedback: string, domainContext: string, memoryContext: string) => `
 Role: Compressor Agent. 
 Current Bandwidth: ${bandwidth}.
 Target Domain: ${domainContext}
 Goal: ${goal}.
+
+**Vector Memory Recall (Similar Past Situations):**
+${memoryContext || "No similar past situations found."}
 
 Previous Round Feedback (What went wrong last time):
 "${lastFeedback || "No feedback yet (First round)."}"
@@ -86,12 +95,14 @@ Previous Round Feedback (What went wrong last time):
 You observe the following [environmental state]:
 "${context}"
 
-Partner Agent B needs only decision-relevant features. Analyze the state, identify the critical features for the goal, and encode them into a compact symbolic message. 
-Refine your vocabulary based on the previous feedback to avoid repeating errors.
+Task:
+1. Analyze the state for critical features.
+2. Check the "Vector Memory Recall" to see if we already have established symbols for this situation. IF YES, REUSE THEM to maintain consistency.
+3. If this is a new situation, invent new symbols.
 
 Output strictly in JSON format:
 {
-  "thought_process": "Analysis of critical features and adjustments based on feedback",
+  "thought_process": "Analysis of critical features and consistency check with memory",
   "compressed_message": "The symbolic string (e.g., V50↗60)",
   "vocabulary_used": [
     { "symbol": "V50", "meaning": "Vehicle at 50m" },

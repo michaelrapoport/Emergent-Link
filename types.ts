@@ -25,4 +25,24 @@ export interface ChartDataPoint {
   vocabSize: number;
 }
 
+export interface MemoryEntry {
+  id: string;
+  input: string;
+  symbol: string;
+  vector: number[];
+  timestamp: number;
+}
+
+export interface GraphNode {
+  id: string;
+  label: string;
+  val: number; // Occurrences
+  color?: string;
+}
+
+export interface GraphLink {
+  source: string;
+  target: string;
+}
+
 export type SimulationStatus = 'IDLE' | 'RUNNING' | 'PAUSED' | 'ERROR';

@@ -16,7 +16,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ config, currentActivity, lastOutp
   return (
     <div className={`relative flex flex-col h-full bg-slate-800/50 backdrop-blur-sm border ${isProcessing ? 'border-blue-500 shadow-lg shadow-blue-500/20' : 'border-slate-700'} rounded-xl transition-all duration-300 overflow-hidden`}>
       {/* Header */}
-      <div className="bg-slate-900/80 p-4 flex items-center justify-between border-b border-slate-700">
+      <div className="bg-slate-900/80 p-4 flex items-center justify-between border-b border-slate-700 flex-shrink-0">
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-lg ${isCompressor ? 'bg-indigo-500/20 text-indigo-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
             <Cpu size={20} />
@@ -35,11 +35,11 @@ const AgentCard: React.FC<AgentCardProps> = ({ config, currentActivity, lastOutp
       </div>
 
       {/* Content */}
-      <div className="flex-1 p-4 flex flex-col gap-4 overflow-y-auto min-h-[300px]">
+      <div className="flex-1 p-4 flex flex-col gap-4 overflow-y-auto min-h-0 custom-scrollbar">
         {children}
         
         {lastOutput && (
-          <div className="mt-auto">
+          <div className="mt-auto pt-4">
              <label className="text-[10px] uppercase font-bold text-slate-500 mb-2 block">Latest Output</label>
              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 font-mono text-sm text-slate-300 break-words whitespace-pre-wrap">
                 {lastOutput}
@@ -49,7 +49,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ config, currentActivity, lastOutp
       </div>
       
       {/* Footer Status */}
-      <div className="px-4 py-2 bg-slate-900/50 border-t border-slate-800 text-[10px] text-slate-500 flex justify-between">
+      <div className="px-4 py-2 bg-slate-900/50 border-t border-slate-800 text-[10px] text-slate-500 flex justify-between flex-shrink-0">
         <span>ID: {Math.random().toString(36).substr(2, 6).toUpperCase()}</span>
         <span className="flex items-center gap-1"><Wifi size={10} /> {config.bandwidth}</span>
       </div>
